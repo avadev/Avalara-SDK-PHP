@@ -63,6 +63,12 @@ class Configuration
     public $A1099_SERVICE_QA_URL = 'https://api-ava1099.gamma.qa.us-west-2.aws.avalara.io';
     public $A1099_SERVICE_DEV_URL = 'https://api-ava1099.gamma.dev.us-west-2.aws.avalara.io';
 
+    // Official URL of Cross-Border Trade Service (Production by Environment)
+    public $CROSSBORDER_SERVICE_PRODUCTION_URL = 'https://trade.api.avalara.com';
+    public $CROSSBORDER_SERVICE_SANDBOX_URL = 'https://trade.api.sbx.avalara.com';
+    public $CROSSBORDER_SERVICE_QA_URL = 'https://trade.api.qa.avalara.io';
+    public $CROSSBORDER_SERVICE_DEV_URL = 'https://trade.api.dev.avalara.io';
+
     /**
      * @var Configuration
      */
@@ -235,7 +241,7 @@ class Configuration
     /**
      * Returns base URL for specified operation based on server settings and microservice
      *
-     * @param string $microservice Microservice name (EInvoicing, A1099, or none)
+     * @param string $microservice Microservice name (EInvoicing, A1099, CrossBorder, or none)
      * @return string Base URL for the microservice
      */
     public function getBasePath($microservice = 'none')
@@ -277,8 +283,23 @@ class Configuration
                     default:
                         throw new \InvalidArgumentException('Environment not configured correctly, Acceptable values are "production", "sandbox", "qa", "dev", and "test".');
                 }
+            case 'CrossBorder':
+                switch ($environment) {
+                    case 'production':
+                        return $this->CROSSBORDER_SERVICE_PRODUCTION_URL;
+                    case 'sandbox':
+                        return $this->CROSSBORDER_SERVICE_SANDBOX_URL;
+                    case 'qa':
+                        return $this->CROSSBORDER_SERVICE_QA_URL;
+                    case 'dev':
+                        return $this->CROSSBORDER_SERVICE_DEV_URL;
+                    case 'test':
+                        return $this->testBasePath;
+                    default:
+                        throw new \InvalidArgumentException('Environment not configured correctly, Acceptable values are "production", "sandbox", "qa", "dev", and "test".');
+                }
             case 'none':
-                throw new \InvalidArgumentException('Microservice not configured correctly, Acceptable values are "EInvoicing", "A1099", and "none".');
+                throw new \InvalidArgumentException('Microservice not configured correctly, Acceptable values are "EInvoicing", "A1099", "CrossBorder", and "none".');
         }
     }
 
